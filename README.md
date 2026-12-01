@@ -1,11 +1,36 @@
-<div align="center">
+# PhytoVision — Détection des maladies des plantes
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Application web de diagnostic foliaire assistée par vision par ordinateur et Deep Learning (prétraitement 224×224 RGB, segmentation OpenCV HSV, CNN / MobileNetV2, explicabilité Grad-CAM, historique cloud Firebase et assistant botanique).
 
-  <h1>Built with AI Studio</h2>
+Réalisée par **Chaymae RIFKI** et **Imane OUBOUNI**, encadrée par **Pr. Youness Idrissi Khamlichi**.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Prérequis
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+- Node.js 20+ (recommandé : Node.js 22)
+- npm
 
-</div>
+## Installation et lancement en local (VS Code)
+
+```bash
+npm install
+```
+
+Créez un fichier `.env` à la racine du projet (à partir de `.env.example`) et ajoutez votre clé API Gemini :
+
+```env
+GEMINI_API_KEY=votre_cle_api_gemini
+```
+
+Lancez le serveur de développement :
+
+```bash
+npm run dev
+```
+
+Ouvrez ensuite `http://localhost:3000` dans votre navigateur.
+
+## Structure du projet
+
+- `server.ts` — Serveur Express + API (`/api/analyze`, `/api/chat`, `/api/deliverables`, `/api/health`)
+- `src/` — Interface React + TypeScript + Tailwind CSS + Firebase Auth/Firestore
+- `python_project/` — Pipeline Python (OpenCV, TensorFlow/Keras, Grad-CAM, Flask) consultable dans l'onglet *Code Python*

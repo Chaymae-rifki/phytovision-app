@@ -1,0 +1,6 @@
+{
+  "name": "PhytoVision — Détection des maladies des plantes",
+  "description": "Application d'aide à l'identification des maladies foliaires par Deep Learning (CNN / MobileNetV2), capture caméra, explicabilité Grad-CAM et conseils de soin.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

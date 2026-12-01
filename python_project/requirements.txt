@@ -1,0 +1,12 @@
+# Plant Disease Detection (v2.0) — Dépendances épinglées
+# Même version de TensorFlow à l'entraînement et dans l'application Flask
+tensorflow==2.16.1
+numpy==1.26.4
+pillow==10.3.0
+imagehash==4.3.1
+opencv-python-headless==4.9.0.80
+scikit-learn==1.4.2
+matplotlib==3.8.4
+seaborn==0.13.2
+flask==3.0.3
+pandas==2.2.2

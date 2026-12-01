@@ -1,0 +1,155 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidUser(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidId(data.uid)
+        && data.displayName is string
+        && data.displayName.size() <= 120
+        && data.email is string
+        && data.email.size() <= 200
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCareAdvice(listVal) {
+      return listVal is list
+        && listVal.size() <= 6
+        && (listVal.size() == 0 || (listVal[0] is string && listVal[0].size() <= 500));
+    }
+
+    function isValidScan(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'fileName', 'thumbnailDataUrl', 'isLeaf', 'status',
+          'plantName', 'plantInfo', 'diseaseName', 'diseaseSummary',
+          'confidenceScore', 'focusOnLeafRatio', 'careAdvice',
+          'agronomicNote', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'fileName', 'thumbnailDataUrl', 'isLeaf', 'status',
+          'plantName', 'plantInfo', 'diseaseName', 'diseaseSummary',
+          'confidenceScore', 'focusOnLeafRatio', 'careAdvice',
+          'agronomicNote', 'createdAt'
+        ])
+        && data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidId(data.uid)
+        && data.fileName is string && data.fileName.size() <= 160
+        && data.thumbnailDataUrl is string && data.thumbnailDataUrl.size() <= 150000
+        && data.isLeaf is bool
+        && data.status is string && data.status in ['healthy', 'diseased', 'uncertain', 'off_topic']
+        && data.plantName is string && data.plantName.size() <= 160
+        && data.plantInfo is string && data.plantInfo.size() <= 1200
+        && data.diseaseName is string && data.diseaseName.size() <= 160
+        && data.diseaseSummary is string && data.diseaseSummary.size() <= 1200
+        && data.confidenceScore is number && data.confidenceScore >= 0.0 && data.confidenceScore <= 1.0
+        && data.focusOnLeafRatio is number && data.focusOnLeafRatio >= 0.0 && data.focusOnLeafRatio <= 1.0
+        && isValidCareAdvice(data.careAdvice)
+        && data.agronomicNote is string && data.agronomicNote.size() <= 500
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSources(sourcesVal) {
+      return sourcesVal is list
+        && sourcesVal.size() <= 6
+        && (
+          sourcesVal.size() == 0 ||
+          (
+            sourcesVal[0] is map
+            && sourcesVal[0].keys().hasAll(['title', 'url'])
+            && sourcesVal[0].keys().hasOnly(['title', 'url'])
+            && sourcesVal[0].title is string && sourcesVal[0].title.size() <= 300
+            && sourcesVal[0].url is string && sourcesVal[0].url.size() <= 1000
+          )
+        );
+    }
+
+    function isValidChatMessage(data, userId) {
+      return data.keys().hasAll(['uid', 'role', 'text', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'role', 'text', 'thumbnailDataUrl', 'sources', 'createdAt'])
+        && data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidId(data.uid)
+        && data.role is string && data.role in ['user', 'model']
+        && data.text is string && data.text.size() <= 15000
+        && (!('thumbnailDataUrl' in data) || (data.thumbnailDataUrl is string && data.thumbnailDataUrl.size() <= 150000))
+        && (!('sources' in data) || isValidSources(data.sources))
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUser(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUser(incoming(), userId)
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'updatedAt'])
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      match /scans/{scanId} {
+        allow get: if isValidId(userId) && isValidId(scanId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(scanId)
+          && isOwner(userId)
+          && isValidScan(incoming(), userId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(scanId) && isOwner(userId);
+      }
+
+      match /chats/{messageId} {
+        allow get: if isValidId(userId) && isValidId(messageId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.uid == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(messageId)
+          && isOwner(userId)
+          && isValidChatMessage(incoming(), userId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(messageId) && isOwner(userId);
+      }
+    }
+  }
+}

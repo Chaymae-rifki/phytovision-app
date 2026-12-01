@@ -1,0 +1,38 @@
+plantvillage_class,plantdoc_class,plant_fr,disease_fr,status,mapping_type
+Apple___Apple_scab,Apple Scab Leaf,Pommier,Tavelure du pommier,diseased,exact
+Apple___Black_rot,,Pommier,Pourriture noire,diseased,plantvillage_only
+Apple___Cedar_apple_rust,Apple rust leaf,Pommier,Rouille grillagée,diseased,exact
+Apple___healthy,Apple leaf,Pommier,Feuille saine,healthy,exact
+Blueberry___healthy,Blueberry leaf,Myrtillier,Feuille saine,healthy,exact
+Cherry_(including_sour)___Powdery_mildew,,Cerisier,Oïdium,diseased,plantvillage_only
+Cherry_(including_sour)___healthy,Cherry leaf,Cerisier,Feuille saine,healthy,exact
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,Corn Gray leaf spot,Maïs,Cercosporiose (tache grise),diseased,exact
+Corn_(maize)___Common_rust_,Corn rust leaf,Maïs,Rouille commune,diseased,exact
+Corn_(maize)___Northern_Leaf_Blight,Corn leaf blight,Maïs,Helminthosporiose du nord,diseased,exact
+Corn_(maize)___healthy,,Maïs,Feuille saine,healthy,plantvillage_only
+Grape___Black_rot,Grape leaf black rot,Vigne,Black-rot de la vigne,diseased,exact
+Grape___Esca_(Black_Measles),,Vigne,Esca,diseased,plantvillage_only
+Grape___Leaf_blight_(Isariopsis_Leaf_Spot),,Vigne,Mildiou / Taches foliaires,diseased,plantvillage_only
+Grape___healthy,Grape leaf,Vigne,Feuille saine,healthy,exact
+Peach___Bacterial_spot,,Pêcher,Tache bactérienne,diseased,plantvillage_only
+Peach___healthy,Peach leaf,Pêcher,Feuille saine,healthy,exact
+Pepper,_bell___Bacterial_spot,Bell_pepper leaf spot,Poivron,Tache bactérienne,diseased,exact
+Pepper,_bell___healthy,Bell_pepper leaf,Poivron,Feuille saine,healthy,exact
+Potato___Early_blight,Potato leaf early blight,Pomme de terre,Alternariose,diseased,exact
+Potato___Late_blight,Potato leaf late blight,Pomme de terre,Mildiou,diseased,exact
+Potato___healthy,,Pomme de terre,Feuille saine,healthy,plantvillage_only
+Squash___Powdery_mildew,Squash Powdery mildew leaf,Courge,Oïdium,diseased,exact
+Strawberry___Leaf_scorch,,Fraisier,Brûlure des feuilles,diseased,plantvillage_only
+Strawberry___healthy,Strawberry leaf,Fraisier,Feuille saine,healthy,exact
+Tomato___Bacterial_spot,Tomato leaf bacterial spot,Tomate,Gale bactérienne,diseased,exact
+Tomato___Early_blight,Tomato Early blight leaf,Tomate,Alternariose,diseased,exact
+Tomato___Late_blight,Tomato leaf late blight,Tomate,Mildiou de la tomate,diseased,exact
+Tomato___Leaf_Mold,Tomato mold leaf,Tomate,Cladosporiose,diseased,exact
+Tomato___Septoria_leaf_spot,Tomato Septoria leaf spot,Tomate,Septoriose,diseased,exact
+Tomato___Spider_mites Two-spotted_spider_mite,Tomato two spotted spider mites leaf,Tomate,Acarien tisserand,diseased,exact
+Tomato___Target_Spot,,Tomate,Tache cible,diseased,plantvillage_only
+Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato leaf yellow virus,Tomate,Virus TYLCV,diseased,exact
+Tomato___Tomato_mosaic_virus,Tomato leaf mosaic virus,Tomate,Virus de la mosaïque,diseased,exact
+Tomato___healthy,Tomato leaf,Tomate,Feuille saine,healthy,exact
+Out_of_Distribution,Soybean leaf,Hors distribution,Classe absente de PlantVillage,ood,plantdoc_only
+Out_of_Distribution,Raspberry leaf,Hors distribution,Classe absente de PlantVillage,ood,plantdoc_only
